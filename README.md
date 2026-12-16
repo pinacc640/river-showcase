@@ -1,0 +1,63 @@
+# 谁家 · 江景
+
+借助 AI 制作的程序化江景短片。群山、江雾、乌篷船和一盏船灯，从暮色走向月夜。
+
+本仓库展示《谁家》纯画面版，画面中无题字和歌词，保留成片音轨。
+
+[在线观看](https://pinacc640.github.io/river-showcase/) · [下载完整成片](https://github.com/pinacc640/river-showcase/releases/download/v1.0.0/River_Final.mp4) · [查看源码](source/)
+
+![江景全景](assets/cover.jpg)
+
+## 画面
+
+### 乌篷船与江雾
+
+![乌篷船与江雾](assets/boat.jpg)
+
+### 山水暮色
+
+![山水暮色](assets/river.jpg)
+
+### 月夜江面
+
+![月夜江面](assets/night.jpg)
+
+## 作品信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 展示版本 | 《谁家》纯画面版 |
+| 分辨率 | 1920 × 816 |
+| 时长 | 约 3 分 7 秒 |
+| 渲染方式 | Python、ModernGL、GLSL |
+| 视频保存 | GitHub Release |
+
+展示图直接截取自发布的最终成片。仓库只收录选定版本的渲染文件与素材。
+
+## 源码与运行
+
+`source/` 保存本地最新精修的 `moon.py`、着色器、船体模型代码、山体与岸线贴图及节奏数据。
+
+需要 Python、支持 OpenGL 4.3 的显卡，以及带 `h264_nvenc` 的 FFmpeg。进入 `source` 目录后安装依赖并生成分镜预览。
+
+```sh
+python -m pip install -r requirements.txt
+python moon.py preview
+```
+
+需要自行提供可使用的配乐，以下命令会生成 `clean.mp4`。
+
+```sh
+python moon.py render /path/to/music.m4a
+```
+
+这里保存的是精修渲染源码。发布的《谁家》成片还包含本地后期处理，运行脚本不保证逐帧复现发布视频。本次完成了源码语法检查，尚未在干净环境完成全片重渲染。
+
+## 素材说明
+
+山体轮廓使用 Mapzen Terrain Tiles / Skadi 的 N24E110 高程数据，局部石纹、林地、塔、船与光照由程序构建，水位及太阳轨迹按镜头构图调整。
+
+- [地形数据](https://s3.amazonaws.com/elevation-tiles-prod/skadi/N24/N24E110.hgt.gz)
+- [地形数据署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+
+成片配乐来自制作时使用的原片音轨，相关权利归各自权利人。未为整个项目授予统一的开源或素材再分发许可。
