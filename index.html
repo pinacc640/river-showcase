@@ -1,24 +1,8 @@
-<!doctype html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="兴坪暮色，一部借助 AI 制作的程序化江景短片。群山、江雾、乌篷船和一盏船灯。">
-<title>兴坪暮色</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0c151a;color:#ece6da;font-family:system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:64px 24px}p{color:#b1bdbf;line-height:1.8}h1{font-family:serif;font-weight:400;font-size:clamp(36px,6vw,68px);letter-spacing:.12em;margin:12px 0}small{color:#c2a575;letter-spacing:.2em}video{display:block;width:100%;margin:32px 0 16px;background:#000;border-radius:8px}a{color:#dbbd83;text-underline-offset:5px}nav{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0 56px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}img{width:100%;display:block;border-radius:6px}figure{margin:0}figcaption{font-size:13px;color:#aab7ba;margin:10px 0 20px}footer{margin-top:56px;border-top:1px solid #2b373c;padding-top:24px;font-size:13px}@media(max-width:650px){main{padding:36px 16px}.grid{grid-template-columns:1fr}}
-</style>
-<main>
-<small>AI-ASSISTED · PROCEDURAL LANDSCAPE</small>
-<h1>兴坪暮色</h1>
-<p>群山、江雾、乌篷船和一盏船灯。<br>一部从暮色走向月夜的程序化江景短片。</p>
-<video controls playsinline preload="none" poster="assets/cover.jpg" src="https://github.com/pinacc640/river-showcase/releases/download/v1.0.0/River_Final.mp4">浏览器暂不支持播放，请使用下方链接下载成片。</video>
-<p>《兴坪暮色》纯画面版 · 1920 × 816 · 约 3 分 7 秒</p>
-<nav><a href="https://github.com/pinacc640/river-showcase/releases/download/v1.0.0/River_Final.mp4">下载完整成片</a><a href="https://github.com/pinacc640/river-showcase">GitHub 仓库与源码</a></nav>
-<div class="grid">
-<figure><img src="assets/boat.jpg" alt="江雾中的亮灯乌篷船" loading="lazy"><figcaption>乌篷船与江雾</figcaption></figure>
-<figure><img src="assets/river.jpg" alt="层叠群山与暮色江面" loading="lazy"><figcaption>山水暮色</figcaption></figure>
-<figure><img src="assets/night.jpg" alt="入夜后的江景" loading="lazy"><figcaption>月夜江面</figcaption></figure>
-</div>
-<footer><p>使用 Python、ModernGL 与 GLSL 制作。展示图截取自最终成片。地形使用 Mapzen / Skadi 数据，素材及音轨说明见仓库 README。</p></footer>
-</main>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="兴坪暮色，拖动构图，靠近江雾与船灯。"><meta name="theme-color" content="#082e38"><link rel="icon" href="data:,"><title>兴坪暮色 · 自由探索</title><link rel="stylesheet" href="web/style.css"></head><body>
+<canvas id="ocean" tabindex="0" aria-label="兴坪暮色互动场景，拖动构图 · 滚轮缩放 · 右键平移 · 景别切换"></canvas>
+<header><a class="identity" href="./"><span class="mark">◡</span><span><b>兴坪暮色</b><small>XINGPING AT DUSK</small></span></a><nav><a href="film.html">观看成片 ↗</a><a href="https://github.com/pinacc640/river-showcase" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<div class="scene-label"><i></i>分层景观 · 实时水面</div>
+<section id="loading" aria-live="polite"><div class="loader"></div><h1>走进兴坪暮色</h1><p id="load-message">正在准备场景与光影，首次加载需要下载模型及贴图。</p><a id="fallback" href="film.html" hidden>观看原成片 ↗</a></section>
+<aside id="intro"><h1>山水之间，<br>留一盏灯。</h1><p>拖动构图，靠近江雾与船灯。</p></aside>
+<div class="toolbar" aria-label="场景控制"><select id="location" aria-label="景点"></select><button id="pause" aria-pressed="false">暂停动画</button><button id="tour" aria-pressed="false">自动环游</button><button id="zoom-in" aria-label="拉近">＋</button><button id="zoom-out" aria-label="拉远">−</button><button id="reset">复位</button><button id="sound" aria-pressed="false">声音关闭</button><select id="quality" aria-label="画质"><option value="low">流畅</option><option value="medium" selected>标准</option><option value="high">精细</option></select></div>
+<footer><p class="desktop-help">拖动构图 · 滚轮缩放 · 右键平移 · 景别切换</p><p class="touch-help">单指旋转 · 双指缩放与平移 · 选择景点</p><span id="status">分层景观 · 实时水面</span></footer><div id="notice" role="status"></div><audio id="ambience" src="" preload="none" loop></audio><script type="module" src="web/scene.js"></script></body></html>
